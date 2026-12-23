@@ -29,7 +29,7 @@ export function Gallery({ onBack }: { onBack?: () => void }) {
 		const current = Appearance.getColorScheme();
 		if (current === 'dark') Appearance.setColorScheme('light');
 		else if (current === 'light') Appearance.setColorScheme('dark');
-		else Appearance.setColorScheme(null);
+		else Appearance.setColorScheme('auto');
 	};
 
 	return (
