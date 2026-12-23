@@ -7,7 +7,7 @@ export type ItemTitleProps = {
 };
 
 const ItemTitleFrame = styled(Text, {
-	color: '$rcx-font-default',
+	color: 'rcx-font-default',
 	fontSize: 14,
 	lineHeight: 20,
 	fontWeight: '400',
@@ -17,7 +17,7 @@ const ItemTitleFrame = styled(Text, {
 	variants: {
 		highlighted: {
 			true: {
-				color: '$rcx-font-titles-labels',
+				color: 'rcx-font-titles-labels',
 				fontWeight: '500',
 			},
 		},

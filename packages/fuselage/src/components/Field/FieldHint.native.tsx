@@ -6,7 +6,7 @@ export type FieldHintProps = {
 
 const FieldHintFrame = styled(Text, {
 	marginVertical: 2,
-	color: '$rcx-font-secondary-info',
+	color: 'rcx-font-secondary-info',
 	fontSize: 12,
 	lineHeight: 16,
 	fontWeight: '400',

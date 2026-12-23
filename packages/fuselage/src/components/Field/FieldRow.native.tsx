@@ -10,7 +10,7 @@ const FieldRowFrame = styled(View, {
 	justifyContent: 'space-between',
 	alignItems: 'center',
 	flexShrink: 1,
-	marginTop: '$x4',
+	marginTop: 'x4',
 	marginBottom: 2,
 
 	variants: {

@@ -15,8 +15,8 @@ const ItemMediaFrame = styled(View, {
 	variants: {
 		variant: {
 			default: {},
-			icon: { width: '$x20', height: '$x20' },
-			slot: { minWidth: '$x20', minHeight: '$x20' },
+			icon: { width: 'x20', height: 'x20' },
+			slot: { minWidth: 'x20', minHeight: 'x20' },
 		},
 	} as const,
 });

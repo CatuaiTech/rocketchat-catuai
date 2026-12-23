@@ -6,7 +6,7 @@ export type FieldErrorProps = {
 
 const FieldErrorFrame = styled(Text, {
 	marginVertical: 2,
-	color: '$rcx-font-danger',
+	color: 'rcx-font-danger',
 	fontSize: 12,
 	lineHeight: 16,
 	fontWeight: '400',

@@ -6,7 +6,7 @@ import type { MessageBodyContract } from './Message.contract';
 export type MessageBodyProps = Pick<MessageBodyContract, 'children' | 'clamp'>;
 
 const BodyFrame = styled(Text, {
-	color: '$rcx-font-default',
+	color: 'rcx-font-default',
 	fontSize: 14,
 	lineHeight: 20,
 	fontWeight: '400',

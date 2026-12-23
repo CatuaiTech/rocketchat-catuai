@@ -7,7 +7,7 @@ export type ItemMetaProps = {
 };
 
 const ItemMetaFrame = styled(Text, {
-	color: '$rcx-font-secondary-info',
+	color: 'rcx-font-secondary-info',
 	fontSize: 12,
 	lineHeight: 16,
 	fontWeight: '400',
@@ -16,7 +16,7 @@ const ItemMetaFrame = styled(Text, {
 	variants: {
 		highlighted: {
 			true: {
-				color: '$rcx-font-titles-labels',
+				color: 'rcx-font-titles-labels',
 				fontWeight: '500',
 			},
 		},
