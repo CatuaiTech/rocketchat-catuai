@@ -21,8 +21,6 @@ const ItemMediaFrame = styled(View, {
 	} as const,
 });
 
-const ItemMedia = ({ children, variant = 'default' }: ItemMediaProps) => (
-	<ItemMediaFrame variant={variant}>{children}</ItemMediaFrame>
-);
+const ItemMedia = ({ children, variant = 'default' }: ItemMediaProps) => <ItemMediaFrame variant={variant}>{children}</ItemMediaFrame>;
 
 export default ItemMedia;

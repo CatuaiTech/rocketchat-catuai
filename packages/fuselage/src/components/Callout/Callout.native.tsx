@@ -1,7 +1,7 @@
 import { styled, Text, View } from '@tamagui/core';
 
-import type { CalloutContract } from './Callout.contract';
 import { Icon } from '../Icon';
+import type { CalloutContract } from './Callout.contract';
 
 export type CalloutProps = Pick<CalloutContract, 'type' | 'title' | 'icon' | 'children'>;
 

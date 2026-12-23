@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
 import type { MessageBlockContract } from './Message.contract';

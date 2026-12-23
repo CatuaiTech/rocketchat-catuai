@@ -13,8 +13,6 @@ const BodyFrame = styled(Text, {
 	paddingVertical: 2,
 });
 
-const MessageBody = ({ children, clamp }: MessageBodyProps) => (
-	<BodyFrame numberOfLines={clamp ? 2 : undefined}>{children}</BodyFrame>
-);
+const MessageBody = ({ children, clamp }: MessageBodyProps) => <BodyFrame numberOfLines={clamp ? 2 : undefined}>{children}</BodyFrame>;
 
 export default memo(MessageBody);
