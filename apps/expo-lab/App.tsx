@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
+import { ChatApp } from './src/chat/ChatApp';
 import { Gallery } from './src/Gallery';
 import { Sweep } from './src/Sweep';
-import { ChatApp } from './src/chat/ChatApp';
 
 // Opens the component sweep first when EXPO_PUBLIC_SWEEP=1
 const initial: Screen = process.env.EXPO_PUBLIC_SWEEP === '1' ? 'sweep' : 'home';

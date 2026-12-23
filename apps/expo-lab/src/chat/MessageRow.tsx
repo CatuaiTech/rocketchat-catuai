@@ -16,7 +16,7 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { AppAvatar } from '../AppAvatar';
 import type { ChatMessage } from '../types';
-import { ReactionPills } from './MessageActions';
+import { ReactionPills } from './ReactionPills';
 import { useSDK, userAvatarUrl, type RoomRef } from './sdk';
 import { useTheme } from './theme';
 
@@ -77,7 +77,6 @@ type RowProps = {
 	sequential: boolean;
 	serverUrl: string;
 	headers: Record<string, string>;
-	username?: string;
 	onLongPress: (message: ChatMessage) => void;
 	onToggleReaction: (message: ChatMessage, emoji: string) => void;
 	onOpenUser: (username: string) => void;
@@ -90,31 +89,23 @@ function useUiKitAction(messageId: string, rid: string) {
 		(action: UiKitAction) => {
 			const appId = action.appId || 'core';
 			const triggerId = `${Date.now()}`;
-			(sdk.rest.post as Function)(`/apps/ui.interaction/${appId}`, {
-				type: 'blockAction',
-				actionId: action.actionId,
-				container: { type: 'message', id: messageId },
-				payload: { blockId: action.blockId ?? '', value: action.value ?? '' },
-				mid: messageId,
-				rid,
-				triggerId,
-			}).catch(() => undefined);
+			void sdk.rest
+				.post(`/apps/ui.interaction/${appId}`, {
+					type: 'blockAction',
+					actionId: action.actionId,
+					container: { type: 'message', id: messageId },
+					payload: { blockId: action.blockId ?? '', value: action.value ?? '' },
+					mid: messageId,
+					rid,
+					triggerId,
+				})
+				.catch(() => undefined);
 		},
 		[sdk, messageId, rid],
 	);
 }
 
-export function MessageRow({
-	message,
-	sequential,
-	serverUrl,
-	headers,
-	username,
-	onLongPress,
-	onToggleReaction,
-	onOpenUser,
-	onOpenThread,
-}: RowProps) {
+export function MessageRow({ message, sequential, serverUrl, headers, onLongPress, onToggleReaction, onOpenUser, onOpenThread }: RowProps) {
 	const theme = useTheme();
 	const images = (message.attachments ?? []).flatMap((a) => ('image_url' in a && a.image_url ? [a.image_url] : []));
 	const time = new Date(timeOf(message.ts)).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -147,13 +138,12 @@ export function MessageRow({
 							<MessageTimestamp>{time}</MessageTimestamp>
 						</MessageHeader>
 					)}
-					{message.md ? (
+					{message.md && (
 						<View style={styles.body}>
 							<Markup tokens={message.md} />
 						</View>
-					) : message.msg ? (
-						<MessageBody>{message.msg}</MessageBody>
-					) : null}
+					)}
+					{!message.md && !!message.msg && <MessageBody>{message.msg}</MessageBody>}
 					{message.blocks && message.blocks.length > 0 && <UiKitMessage blocks={message.blocks} onAction={onAction} />}
 					{images.map((path) => (
 						<Image

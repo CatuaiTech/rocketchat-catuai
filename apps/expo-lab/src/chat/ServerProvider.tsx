@@ -42,13 +42,13 @@ function createServerContextValue(sdk: ChatSDK, serverUrl: string): ServerContex
 
 		switch (method) {
 			case 'GET':
-				return sdk.rest.get(compiledPath, params as any, { signal, keepalive }) as any;
+				return sdk.rest.get(compiledPath, params, { signal, keepalive }) as never;
 			case 'POST':
-				return sdk.rest.post(compiledPath, params as any, { signal, keepalive }) as any;
+				return sdk.rest.post(compiledPath, params, { signal, keepalive }) as never;
 			case 'PUT':
-				return sdk.rest.put(compiledPath, params as never, { signal, keepalive }) as never;
+				return sdk.rest.put(compiledPath, params, { signal, keepalive }) as never;
 			case 'DELETE':
-				return sdk.rest.delete(compiledPath, params as any, { signal, keepalive }) as any;
+				return sdk.rest.delete(compiledPath, params, { signal, keepalive }) as never;
 			default:
 				throw new Error('Invalid HTTP method');
 		}
@@ -68,8 +68,13 @@ function createServerContextValue(sdk: ChatSDK, serverUrl: string): ServerContex
 		() =>
 			undefined;
 
-	const writeStream = <N extends StreamNames, K extends StreamKeys<N>>(streamName: N, streamKey: K, ...args: StreamerCallbackArgs<N, K>) =>
-		sdk.publish(streamName, streamKey as string, ...args);
+	const writeStream = <N extends StreamNames, K extends StreamKeys<N>>(
+		streamName: N,
+		streamKey: K,
+		...args: StreamerCallbackArgs<N, K>
+	) => {
+		void sdk.publish(streamName, streamKey as string, ...args);
+	};
 
 	return {
 		absoluteUrl: (path) => `${serverUrl}${path.startsWith('/') ? '' : '/'}${path}`,

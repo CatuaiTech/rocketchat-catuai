@@ -9,6 +9,7 @@ import { useFileUpload } from './FileUpload';
 import { MentionAutocomplete } from './MentionAutocomplete';
 import { MessageActions, useToggleReaction } from './MessageActions';
 import { MessageRow, messageLink, timeOf, upsert } from './MessageRow';
+import { RoomDivider } from './RoomDivider';
 import { useSDK, type RoomRef } from './sdk';
 import { useTheme } from './theme';
 import { useAppState } from './useAppState';
@@ -44,17 +45,6 @@ const dayLabel = (ts: unknown) => {
 	if (days === 1) return 'Yesterday';
 	return date.toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' });
 };
-
-function Divider({ label, accent }: { label: string; accent?: boolean }) {
-	const theme = useTheme();
-	return (
-		<View style={styles.divider}>
-			<View style={[styles.line, { backgroundColor: accent ? theme.colors.r400 : theme.stroke.light }]} />
-			<Text style={[styles.dividerText, { color: accent ? theme.colors.r400 : theme.font.secondaryInfo }]}>{label}</Text>
-			<View style={[styles.line, { backgroundColor: accent ? theme.colors.r400 : theme.stroke.light }]} />
-		</View>
-	);
-}
 
 type Props = {
 	room: RoomRef;
@@ -224,14 +214,13 @@ export function RoomScreen({
 					const firstUnread = lastSeen !== undefined && !!older && timeOf(item.ts) > lastSeen && timeOf(older.ts) <= lastSeen;
 					return (
 						<View>
-							{firstUnread && <Divider label='New Messages' accent />}
-							{newDay && <Divider label={dayLabel(item.ts)} />}
+							{firstUnread && <RoomDivider label='New Messages' accent />}
+							{newDay && <RoomDivider label={dayLabel(item.ts)} />}
 							<MessageRow
 								message={item}
 								sequential={sequential && !newDay && !firstUnread}
 								serverUrl={serverUrl}
 								headers={headers}
-								username={username}
 								onLongPress={setActionTarget}
 								onToggleReaction={(message, emoji) => void toggleReaction(message, emoji)}
 								onOpenUser={onOpenUser}
@@ -275,8 +264,5 @@ const styles = StyleSheet.create({
 	titleButton: { flex: 1 },
 	title: { fontSize: 18, fontWeight: '700' },
 	list: { flex: 1, marginHorizontal: -16 },
-	divider: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 8 },
-	line: { flex: 1, height: StyleSheet.hairlineWidth },
-	dividerText: { fontSize: 12 },
 	typing: { fontSize: 12, paddingVertical: 4 },
 });

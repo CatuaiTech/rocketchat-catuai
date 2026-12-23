@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { AppAvatar } from '../AppAvatar';
+import { RoomInfoField } from './RoomInfoField';
 import { roomAvatarUrl, useSDK, type RoomRef } from './sdk';
 import { useTheme } from './theme';
 
@@ -16,17 +17,6 @@ type Info = {
 	ts?: string;
 	createdBy?: string;
 };
-
-function Field({ label, value }: { label: string; value?: string }) {
-	const theme = useTheme();
-	if (!value) return null;
-	return (
-		<View style={styles.field}>
-			<Text style={[styles.label, { color: theme.font.secondaryInfo }]}>{label}</Text>
-			<Text style={[styles.value, { color: theme.font.default }]}>{value}</Text>
-		</View>
-	);
-}
 
 type Props = { room: RoomRef; onBack: () => void };
 
@@ -63,6 +53,8 @@ export function RoomInfoScreen({ room, onBack }: Props) {
 		};
 	}, [getChannelInfo, getGroupInfo, room]);
 
+	const readOnly = info.ro ? 'Yes' : 'No';
+
 	return (
 		<View style={styles.container}>
 			<View style={styles.header}>
@@ -74,13 +66,13 @@ export function RoomInfoScreen({ room, onBack }: Props) {
 					<AppAvatar url={roomAvatarUrl(serverUrl, room)} headers={headers} />
 					<Text style={[styles.name, { color: theme.font.default }]}>{room.name}</Text>
 				</View>
-				<Field label='Topic' value={info.topic} />
-				<Field label='Description' value={info.description} />
-				<Field label='Announcement' value={info.announcement} />
-				<Field label='Members' value={info.usersCount === undefined ? undefined : String(info.usersCount)} />
-				<Field label='Read-only' value={info.ro === undefined ? undefined : info.ro ? 'Yes' : 'No'} />
-				<Field label='Created by' value={info.createdBy} />
-				<Field label='Created at' value={info.ts && new Date(info.ts).toLocaleString()} />
+				<RoomInfoField label='Topic' value={info.topic} />
+				<RoomInfoField label='Description' value={info.description} />
+				<RoomInfoField label='Announcement' value={info.announcement} />
+				<RoomInfoField label='Members' value={info.usersCount === undefined ? undefined : String(info.usersCount)} />
+				<RoomInfoField label='Read-only' value={info.ro === undefined ? undefined : readOnly} />
+				<RoomInfoField label='Created by' value={info.createdBy} />
+				<RoomInfoField label='Created at' value={info.ts && new Date(info.ts).toLocaleString()} />
 			</ScrollView>
 		</View>
 	);
@@ -93,7 +85,4 @@ const styles = StyleSheet.create({
 	title: { flex: 1, fontSize: 18, fontWeight: '700' },
 	top: { alignItems: 'center', gap: 8, paddingVertical: 16 },
 	name: { fontSize: 20, fontWeight: '700' },
-	field: { paddingVertical: 8 },
-	label: { fontSize: 12 },
-	value: { fontSize: 16 },
 });

@@ -31,7 +31,6 @@ export function PinnedStarredScreen({ room, mode, onBack, onOpenUser }: Props) {
 
 	return (
 		<MessageListScreen
-			room={room}
 			title={`${label} Messages`}
 			messages={messages}
 			loading={loading}

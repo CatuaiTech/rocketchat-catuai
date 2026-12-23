@@ -1,7 +1,7 @@
 import { Button } from '@rocket.chat/fuselage';
-import { useEndpoint, useStream, useUser } from '@rocket.chat/ui-contexts';
+import { useEndpoint, useStream } from '@rocket.chat/ui-contexts';
 import { useEffect, useState } from 'react';
-import { FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { FlatList, KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
 
 import type { ChatMessage } from '../types';
 import { Composer, useComposer } from './Composer';
@@ -15,8 +15,6 @@ type Props = { room: RoomRef; parent: ChatMessage; onBack: () => void; onOpenUse
 export function ThreadScreen({ room, parent: initialParent, onBack, onOpenUser }: Props) {
 	const theme = useTheme();
 	const { serverUrl, uid, token } = useSDK();
-	const user = useUser();
-	const username = user?.username;
 	const getThreadMessages = useEndpoint('GET', '/v1/chat.getThreadMessages');
 	const subscribeRoomMessages = useStream('room-messages');
 	const subscribeNotifyRoom = useStream('notify-room');
@@ -39,8 +37,8 @@ export function ThreadScreen({ room, parent: initialParent, onBack, onOpenUser }
 			.then(({ messages }) => live && setReplies((current) => upsert(current, messages)))
 			.catch(() => undefined);
 		const unsubMessages = subscribeRoomMessages(room.rid, (message) => {
-			if (message._id === tmid) setParent(upsert([], [message as unknown as ChatMessage])[0]);
-			else if (message.tmid === tmid) setReplies((current) => upsert(current, [message as unknown as ChatMessage]));
+			if (message._id === tmid) setParent(upsert([], [message])[0]);
+			else if (message.tmid === tmid) setReplies((current) => upsert(current, [message]));
 		});
 		const unsubDelete = subscribeNotifyRoom(`${room.rid}/deleteMessage`, ({ _id }: { _id: string }) =>
 			setReplies((current) => current.filter((m) => m._id !== _id)),
@@ -58,7 +56,6 @@ export function ThreadScreen({ room, parent: initialParent, onBack, onOpenUser }
 			sequential={sequential}
 			serverUrl={serverUrl}
 			headers={headers}
-			username={username}
 			onLongPress={setActionTarget}
 			onToggleReaction={(target, emoji) => void toggleReaction(target, emoji)}
 			onOpenUser={onOpenUser}

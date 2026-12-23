@@ -42,7 +42,6 @@ export function SearchScreen({ room, onBack, onOpenUser }: Props) {
 
 	return (
 		<MessageListScreen
-			room={room}
 			title='Search'
 			messages={messages}
 			loading={loading}

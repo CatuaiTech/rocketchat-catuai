@@ -25,8 +25,17 @@ export function MembersScreen({ room, onBack, onMessage }: Props) {
 	useEffect(() => {
 		let live = true;
 		const params = { roomId: room.rid, count: 100 };
-		const promise = room.t === 'd' ? getImMembers(params) : room.t === 'p' ? getGroupMembers(params) : getChannelMembers(params);
-		void promise
+		const fetchMembers = () => {
+			switch (room.t) {
+				case 'd':
+					return getImMembers(params);
+				case 'p':
+					return getGroupMembers(params);
+				default:
+					return getChannelMembers(params);
+			}
+		};
+		void fetchMembers()
 			.then(({ members: list }) => {
 				if (!live) return;
 				setMembers(list.flatMap(({ _id, username, name, status }) => (username ? [{ _id, username, name, status }] : [])));

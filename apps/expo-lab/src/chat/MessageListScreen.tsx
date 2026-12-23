@@ -1,16 +1,14 @@
 import { Button } from '@rocket.chat/fuselage';
-import { useUser } from '@rocket.chat/ui-contexts';
 import type { ReactNode } from 'react';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
 
 import type { ChatMessage } from '../types';
 import { useToggleReaction } from './MessageActions';
 import { MessageRow } from './MessageRow';
-import { useSDK, type RoomRef } from './sdk';
+import { useSDK } from './sdk';
 import { useTheme } from './theme';
 
 type Props = {
-	room: RoomRef;
 	title: string;
 	messages: ChatMessage[];
 	loading: boolean;
@@ -20,11 +18,9 @@ type Props = {
 	onOpenUser: (username: string) => void;
 };
 
-export function MessageListScreen({ room, title, messages, loading, emptyText, header, onBack, onOpenUser }: Props) {
+export function MessageListScreen({ title, messages, loading, emptyText, header, onBack, onOpenUser }: Props) {
 	const theme = useTheme();
 	const { serverUrl, uid, token } = useSDK();
-	const user = useUser();
-	const username = user?.username;
 	const headers = { 'X-User-Id': uid, 'X-Auth-Token': token };
 	const toggleReaction = useToggleReaction();
 
@@ -46,7 +42,6 @@ export function MessageListScreen({ room, title, messages, loading, emptyText, h
 						sequential={false}
 						serverUrl={serverUrl}
 						headers={headers}
-						username={username}
 						onLongPress={() => undefined}
 						onToggleReaction={(message, emoji) => void toggleReaction(message, emoji)}
 						onOpenUser={onOpenUser}

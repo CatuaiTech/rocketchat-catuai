@@ -3,10 +3,10 @@ import { useFonts } from 'expo-font';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 
-import { connect, normalizeUrl, SessionProvider, type ChatSession } from './sdk';
-import { clearSession, loadSession, saveSession } from './session';
 import { tamaguiConfig } from '../../../../packages/fuselage/src/tamagui.config';
 import iconFont from '../../../../packages/icons/dist/font/rocketchat.ttf';
+import { connect, normalizeUrl, SessionProvider, type ChatSession } from './sdk';
+import { clearSession, loadSession, saveSession } from './session';
 
 export type AuthStatus = 'restoring' | 'connecting' | 'loggedOut' | 'loggedIn';
 
