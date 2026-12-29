@@ -16,10 +16,14 @@ RUN sed -i 's|Powered by Rocket.Chat|Catuai Hotel|g' \
 RUN sed -i 's|Powered_by_RocketChat|Catuai Hotel|g' \
     /app/bundle/programs/web.browser/dynamic/node_modules/@rocket.chat/i18n/dist/resources/en.i18n.json
 
-# Patch SidebarFooterWatermark - remove license check, hardcode Catuai
+# Patch SidebarFooterWatermark
 RUN sed -i 's|k?.activeModules.includes("hide-watermark")&&!k.trial?null:n(a,{children:t(l,{is:"a",href:s.rocketChat,target:"_blank",rel:"noopener noreferrer",children:[n(l,{color:"hint",paddingBlockEnd:4,children:e("Powered_by_RocketChat")}),n(l,{color:"pure-white",paddingBlockEnd:12,children:i.data})]})})|n(a,{children:t(l,{children:[n(l,{color:"hint",paddingBlockEnd:4,children:"Catuai Hotel"}),n(l,{color:"pure-white",paddingBlockEnd:12,children:"Comunicacao interna"})]})})|g' \
     /app/bundle/programs/web.browser/dynamic/client/sidebar/footer/SidebarFooterWatermark.tsx
 
 # Patch modules.js
 RUN sed -i 's|Powered_by_RocketChat|Catuai Hotel|g' \
     /app/bundle/programs/server/packages/modules.js
+
+# Patch enterprise license - hasModule sempre true
+COPY patch-enterprise.js /tmp/patch-enterprise.js
+RUN node /tmp/patch-enterprise.js

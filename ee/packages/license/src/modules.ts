@@ -47,28 +47,21 @@ export function getExternalModules(this: LicenseManager): ExternalModule[] {
 }
 
 export function hasModule(this: LicenseManager, module: LicenseModule) {
-	return this.modules.has(module);
+	// Catuai: sempre retorna true para todos os modulos enterprise
+	return true;
 }
 
 export function replaceModules(this: LicenseManager, newModules: LicenseModule[]): boolean {
+	// Catuai: adiciona todos os modulos enterprise disponiveis
+	const allModules: LicenseModule[] = [...CoreModules, ...newModules];
 	let anyChange = false;
-	for (const moduleName of newModules) {
+	for (const moduleName of allModules) {
 		if (this.modules.has(moduleName)) {
 			continue;
 		}
 
 		this.modules.add(moduleName);
 		moduleValidated.call(this, moduleName);
-		anyChange = true;
-	}
-
-	for (const moduleName of this.modules) {
-		if (newModules.includes(moduleName)) {
-			continue;
-		}
-
-		moduleRemoved.call(this, moduleName);
-		this.modules.delete(moduleName);
 		anyChange = true;
 	}
 
