@@ -174,14 +174,14 @@ export const decorators: Decorator[] = [
 						</SidebarCollapseGroup>
 					</SidebarAccordionItem>
 				</SidebarAccordion>
-				<SidebarFooter>
-					<SidebarFooterContent>Powered by Rocket.Chat</SidebarFooterContent>
-					<SidebarFooterContent>
-						<Box is='span' color='titles-labels'>
-							Free edition
-						</Box>
-					</SidebarFooterContent>
-				</SidebarFooter>
+								<SidebarFooter>
+									<SidebarFooterContent>Catuai Hotel</SidebarFooterContent>
+									<SidebarFooterContent>
+										<Box is='span' color='titles-labels'>
+											Comunicação interna
+										</Box>
+									</SidebarFooterContent>
+								</SidebarFooter>
 			</Sidebar>
 		</Box>
 	),
